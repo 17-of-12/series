@@ -1,0 +1,59 @@
+{
+  "schema": "17of12/series/1",
+  "updated": "2026-12-02",
+  "organisation": "17 of 12 Research",
+  "works": [
+    {
+      "id": "report-001",
+      "label": "REPORT-001",
+      "title": "Beyond Model Scale",
+      "subtitle": "environmental knowledge accumulation during a long unattended run",
+      "repo": "17-of-12/report-001",
+      "revision": 5,
+      "published": "2026-11-28",
+      "gate": {
+        "published": true,
+        "ci": true
+      }
+    },
+    {
+      "id": "report-002",
+      "label": "REPORT-002",
+      "title": "Verified Operational Memory",
+      "subtitle": "verified operational memory, measured against a control",
+      "repo": "17-of-12/report-002",
+      "revision": 3,
+      "published": "2026-12-01",
+      "gate": {
+        "published": true,
+        "ci": true
+      }
+    },
+    {
+      "id": "report-003",
+      "label": "REPORT-003",
+      "title": "Working-state reacquisition after context compaction",
+      "subtitle": "an observational study of autonomous local coding agents",
+      "repo": "17-of-12/report-003",
+      "revision": 2,
+      "published": "2026-12-02",
+      "gate": {
+        "published": true,
+        "ci": true
+      }
+    },
+    {
+      "id": "report-nr-001",
+      "label": "NR-001",
+      "title": "Grafting Is Not Pretraining",
+      "subtitle": "a pre-registered negative result on conditional-memory transplants into frozen language models",
+      "repo": "17-of-12/report-nr-001",
+      "revision": 2,
+      "published": "2026-12-01",
+      "gate": {
+        "published": true,
+        "ci": true
+      }
+    }
+  ]
+}

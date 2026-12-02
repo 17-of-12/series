@@ -1,0 +1,40 @@
+name: series-audit
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * *"     # daily: catches drift pushed by a session that never ran this
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The audit reads one clone per work, so CI fetches the set. Shallow clones are enough:
+      # the checks are about presence and agreement, not history.
+      - name: Clone the works
+        run: |
+          mkdir -p works
+          python - <<'PY'
+          import json, pathlib, subprocess
+          doc = json.loads(pathlib.Path("series.json").read_text())
+          for w in doc["works"]:
+              dest = pathlib.Path("works") / w["repo"].split("/", 1)[1]
+              subprocess.run(["git", "clone", "--depth", "1",
+                              f"https://github.com/{w['repo']}.git", str(dest)], check=True)
+              print(f"cloned {w['repo']}")
+          PY
+
+      - name: Tests
+        run: python -m pytest tests -q
+
+      - name: Every shared element matches the registry
+        run: python bin/series_audit.py check --root works --online
