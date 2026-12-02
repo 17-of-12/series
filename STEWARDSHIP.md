@@ -20,6 +20,8 @@ is generated from it or checked against it.** `series.json` is that copy for the
 | the report list, titles, revisions, publication dates | `series.json` here | `series_audit.py sync` writes the marked blocks in each repository |
 | the series table in a paper's README | generated | between `<!-- series:begin -->` markers |
 | the machine-facing facts an agent needs on entry | generated | `AGENTS.md`, between `<!-- series-facts:begin -->` markers |
+| the canonical gate workflow | `templates/gate.yml` | copied into a new publication; the audit checks the scripts it names exist |
+| where anything is in research-gate | generated `docs/MAP.md` | `scripts/make_map.py --check` in CI |
 | the gate's layer list | `research_gate/layers/__init__.py` (`ORDER`) | tests assert the docs enumerate it exactly |
 | badge values (version, licence, python) | `scripts/make_badges.py` + `pyproject.toml` | generated, filename carries the version |
 | licence and citation blocks | each repository's `LICENSE`, `CITATION.cff` | checked by this audit for presence, not content |
