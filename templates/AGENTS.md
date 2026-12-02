@@ -42,6 +42,13 @@ experiment happened, that the interpretation is right, or that the result reprod
 - **The publication is a record, not a draft.** Corrections are appended with a reason; nothing
   is silently rewritten.
 
+## If you are dispatching agents against this repository
+
+Read `/home/user/skills/agent-dispatch.md` first. The short version: recon the tree and put the
+paths in the brief; name the destination and the prohibition; require a written artifact at every
+checkpoint; state that a waiver which silences a failure is not a waiver; and ask for a verbose
+report that cites commands rather than conclusions.
+
 ## Licence and citation
 
 Code is MIT, prose and data are CC BY 4.0 unless the repository says otherwise; see `LICENSE`

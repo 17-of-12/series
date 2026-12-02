@@ -47,6 +47,26 @@ record trustworthy is that changes leave a trace — not that someone granted pe
 4. If the work has no gate yet, `gate.published` stays false; the audit reports it as ungated
    rather than pretending it is checked.
 
+## Dispatching work against these repositories
+
+Two dispatches in one session against the same codebase produced opposite results, and the
+difference was the brief. The playbook is `/home/user/skills/agent-dispatch.md`; the short
+version, because it is the part that keeps being re-learned:
+
+- Recon the tree first and put the **paths** in the brief. An agent with a different training
+  base will not assume your layout.
+- Name the destination *and* the prohibition, absolutely, and say which files are the pattern
+  to follow.
+- Break the work into ordered checkpoints that each write to disk. A run with two thousand reads
+  and one write is a failed run.
+- State the anti-gaming rule: a waiver that exists to silence a failure is not a waiver, and a
+  failure left standing with an explanation is the better outcome.
+- Require a verbose report that names commands, not conclusions, and re-run the claim rather
+  than trusting it.
+
+Context is not the constraint — compaction handles it. Checking last instead of first is the
+constraint, and it is what produced both of the retractions recorded in this project.
+
 ## Adding a shared element
 
 Add it to the register above with its canonical copy and how it propagates. If it cannot be
