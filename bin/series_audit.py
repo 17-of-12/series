@@ -141,6 +141,33 @@ def _has_corrections_record(path: Path) -> bool:
     return bool(corrections)
 
 
+def _workflow_paths(repo: Path) -> list[Path]:
+    return sorted((repo / ".github/workflows").glob("*.yml"))
+
+
+def _referenced_scripts(text: str) -> list[str]:
+    """Files a workflow runs: `python <path>.py`, `python -m` excluded, `python - <<` excluded."""
+    import re
+    return sorted(set(re.findall(r"python3?\s+([\w./-]+\.py)\b", text)))
+
+
+def _check_workflows(work: dict, repo: Path) -> list[str]:
+    """Every file a workflow runs must exist in the repository it runs in.
+
+    A workflow copied from a sibling publication carried a step running a script this
+    repository does not have; CI failed on a missing file and the failure said nothing about
+    the cause. This is the cheapest possible version of "read before you copy".
+    """
+    fails: list[str] = []
+    for wf in _workflow_paths(repo):
+        for rel in _referenced_scripts(wf.read_text(encoding="utf-8")):
+            if not (repo / rel).exists():
+                fails.append(f"{work['id']}: {wf.relative_to(repo)} runs `python {rel}`, which "
+                             f"does not exist in this repository; the workflow was copied from "
+                             f"one that has it")
+    return fails
+
+
 def check_work(doc: dict, work: dict, root: Path) -> list[str]:
     fails: list[str] = []
     path = repo_dir(work, root)
@@ -190,6 +217,8 @@ def check_work(doc: dict, work: dict, root: Path) -> list[str]:
     # are machine-readable: a prose log, or the corrections registry the gate itself checks.
     # Requiring one specific filename would have flagged a repository that already had the
     # better record in data/corrections.json.
+    fails.extend(_check_workflows(work, path))
+
     if int(work["revision"]) > 1 and not _has_corrections_record(path):
         fails.append(f"{work['id']}: revision {work['revision']} but no corrections record "
                      f"(neither docs/CORRECTIONS-LOG.md nor a non-empty corrections registry); "

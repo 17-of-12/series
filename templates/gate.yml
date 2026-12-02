@@ -1,0 +1,52 @@
+# Canonical research-gate workflow for a publication repository.
+#
+# Copy this file to .github/workflows/gate.yml. Then edit the one step marked
+# PUBLICATION-SPECIFIC below, and delete that step if the repository has no such check.
+#
+# The failure this template exists to prevent: a workflow copied from another publication
+# carried a step running `bin/check_numbers.py`, which report-003 does not have. CI failed on a
+# missing file for two days of pushes, and nothing in the failure said "wrong workflow".
+# `series_audit.py check` now verifies that every `python <path>.py` this file runs exists in the
+# repository it runs in.
+#
+# What each step establishes:
+#   1. the publication's own number checks still reproduce (PUBLICATION-SPECIFIC)
+#   2. every registered number recomputes from a hashed receipt, every table cell and prose
+#      number binds to a measurement, and the release manifest pins the tree
+#   3. the items a human still has to judge are printed rather than hidden
+#
+# Failure semantics: step 2 failing is the intended signal for an open finding. If the repository
+# ships GATE-FINDINGS.md listing that finding, the red is correct and should stay red until the
+# finding is corrected — not waived.
+
+name: research-gate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install research-gate
+        run: python -m pip install --upgrade pip "research-gate @ git+https://github.com/17-of-12/research-gate@main"
+
+      # PUBLICATION-SPECIFIC: replace with this publication's own check, or delete the step.
+      # It must be a file that exists in this repository — the audit checks that.
+      - name: The publication's own number checks still reproduce
+        run: python bin/check_numbers.py
+
+      - name: The evidence chain is intact
+        run: research-gate check .
+
+      - name: What a reader still has to judge
+        run: research-gate coverage . || true

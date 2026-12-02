@@ -82,3 +82,39 @@ document exists to prevent.
   so a local clone that is behind `origin` passes until someone fetches.
 - Science is not checked here. The register keeps the scaffolding honest; whether a metric means
   what its name says is a separate question, and a harder one.
+
+## CI: what runs where, and what a red run means
+
+Two workflows exist in the estate, and they answer different questions.
+
+| workflow | lives in | answers | trigger |
+|---|---|---|---|
+| `gate.yml` | each publication repository | does this publication's evidence chain hold? | every push and pull request |
+| `audit.yml` | `series` (this repository) | do the shared elements still agree across repositories? | every push, and daily at 06:17 UTC |
+
+**`gate.yml`** clones nothing and reads only its own repository: it installs research-gate from
+GitHub, runs the publication's own number checks, runs `research-gate check .`, then prints
+`research-gate coverage .` so the items a human still has to judge appear in the log rather than
+behind a green tick. The canonical file is `templates/gate.yml`; copy it rather than a sibling's
+version, and edit only the step marked PUBLICATION-SPECIFIC.
+
+**`audit.yml`** fetches every work with a shallow clone, runs the audit's tests, then
+`series_audit.py check --online`. It is the only check that can see a repository whose generated
+table is stale or a work that has been renamed, because it is the only one that sees more than
+one repository at a time. The daily schedule exists because a session can push to a paper
+repository without ever touching this one.
+
+### A red gate is not always a defect
+
+`report-001`'s gate fails with 18 findings, and the repository ships `GATE-FINDINGS.md`
+classifying every one. That red is the artifact working: the alternative — a waiver, or a
+workflow that only runs on trees that pass — is the failure mode the whole project exists to
+name. When a red run is expected, the repository says so in a file at the root, and the series
+registry records `gate.published` as true so the audit keeps checking that the CI job is present.
+
+### Adding a workflow to a new publication
+
+1. `cp templates/gate.yml <repo>/.github/workflows/gate.yml`.
+2. Replace or delete the PUBLICATION-SPECIFIC step with that publication's own checker. Every
+   `python <path>.py` named must exist in the repository — the audit enforces this.
+3. Set `gate.ci` true in `series.json` and run `series_audit.py sync`.

@@ -144,3 +144,30 @@ def test_a_hand_edited_block_is_rejected(registry, tmp_path):
     readme.write_text(text)
     fails = sa.check_work(doc, doc["works"][0], root)
     assert any("does not match the registry" in f for f in fails), fails
+
+
+def test_a_workflow_running_a_missing_script_is_reported(registry, tmp_path):
+    """The report-003 failure: a workflow copied from a sibling runs a file this repo lacks."""
+    doc = registry([work("a")])
+    root = tmp_path / "root"
+    repo = make_repo(root, "a", agents="# Agent\n")
+    (repo / ".github/workflows/gate.yml").write_text(
+        "jobs:\n  gate:\n    steps:\n"
+        "      - run: python bin/check_numbers.py\n"
+        "      - run: research-gate check .\n", encoding="utf-8")
+    fails = sa.check_work(doc, doc["works"][0], root)
+    assert any("does not exist in this repository" in f for f in fails), fails
+
+
+def test_a_workflow_running_a_present_script_is_clean(registry, tmp_path):
+    doc = registry([work("a")])
+    root = tmp_path / "root"
+    repo = make_repo(root, "a", agents="# Agent\n")
+    (repo / "scripts").mkdir()
+    (repo / "scripts/build_registries.py").write_text("# ok\n", encoding="utf-8")
+    (repo / ".github/workflows/gate.yml").write_text(
+        "jobs:\n  gate:\n    steps:\n"
+        "      - run: python scripts/build_registries.py\n"
+        "      - run: python -m pip install research-gate\n", encoding="utf-8")
+    sa.sync_work(doc, doc["works"][0], root)
+    assert sa.check_work(doc, doc["works"][0], root) == []
