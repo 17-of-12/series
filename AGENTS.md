@@ -37,5 +37,5 @@ Exit codes: 0 clean, 1 drift, 2 the registry or a repository could not be read.
 
 ## If you are dispatching subagents
 
-Read `/home/user/skills/agent-dispatch.md`: recon with paths, a destination and a prohibition, a
+Read the agent-dispatch skill in the user's skills tree: recon with paths, a destination and a prohibition, a
 written artifact at every checkpoint, anti-gaming rules, and a report that cites commands.

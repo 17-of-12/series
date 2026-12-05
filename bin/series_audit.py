@@ -107,8 +107,9 @@ def facts_block(doc: dict, work: dict) -> str:
         f"`research-gate check .` (install: pip install \"research-gate @ "
         f"git+https://github.com/17-of-12/research-gate@main\")\n"
         f"gate in CI: {ci}\n"
-        f"dispatch: read /home/user/skills/agent-dispatch.md before handing work to a "
-        f"subagent — recon, paths, checkpoints that write, anti-gaming rules\n"
+        f"dispatch: read the agent-dispatch skill in the user's skills tree before "
+        f"handing work to a subagent — recon, paths, checkpoints that write, "
+        f"anti-gaming rules\n"
         f"{AGENTS_END}"
     )
 

@@ -52,7 +52,7 @@ record trustworthy is that changes leave a trace — not that someone granted pe
 ## Dispatching work against these repositories
 
 Two dispatches in one session against the same codebase produced opposite results, and the
-difference was the brief. The playbook is `/home/user/skills/agent-dispatch.md`; the short
+difference was the brief. The playbook is the agent-dispatch skill in the user's skills tree; the short
 version, because it is the part that keeps being re-learned:
 
 - Recon the tree first and put the **paths** in the brief. An agent with a different training
