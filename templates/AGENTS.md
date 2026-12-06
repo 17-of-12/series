@@ -44,7 +44,7 @@ experiment happened, that the interpretation is right, or that the result reprod
 
 ## If you are dispatching agents against this repository
 
-Read `/home/user/skills/agent-dispatch.md` first. The short version: recon the tree and put the
+Read the agent-dispatch skill in the user's skills tree first. The short version: recon the tree and put the
 paths in the brief; name the destination and the prohibition; require a written artifact at every
 checkpoint; state that a waiver which silences a failure is not a waiver; and ask for a verbose
 report that cites commands rather than conclusions.
