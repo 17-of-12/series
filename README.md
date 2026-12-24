@@ -36,4 +36,5 @@ Add it to `series.json`, run `sync`, commit each repository. If the work has no 
 
 ## Licence
 
-MIT. The works themselves are licensed per repository.
+MITNC-1.0 (`LicenseRef-MITNC-1.0`) — see [`LICENSE`](LICENSE). The works themselves are
+licensed per repository.

@@ -51,6 +51,6 @@ report that cites commands rather than conclusions.
 
 ## Licence and citation
 
-Code is MIT, prose and data are CC BY 4.0 unless the repository says otherwise; see `LICENSE`
+Code is MITNC-1.0, prose and data are CC BY 4.0 unless the repository says otherwise; see `LICENSE`
 and `NOTICE.md`. Cite with `CITATION.cff`. The work is independent research: not
 university-sponsored, not peer reviewed.
